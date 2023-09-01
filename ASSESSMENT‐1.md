@@ -1,4 +1,6 @@
-# TAKE INPUT STRING FROM THE USER AND CHECK WETHER IT IS PALINDROME OR NOT
+# 4 QUESTIONS AND ANSWER CODES OF ASSESSMENT 1
+
+ TAKE INPUT STRING FROM THE USER AND CHECK WETHER IT IS PALINDROME OR NOT
 
 {
    
@@ -37,4 +39,10 @@
 
 }
 
-#
+
+
+n = int(input("Enter the number of rows"))
+for i in range(0, n):
+        for j in range(i,n):
+            # printing stars
+            print("*",end="")
