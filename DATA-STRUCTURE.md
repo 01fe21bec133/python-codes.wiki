@@ -1,4 +1,4 @@
-#Implementation of STACK data structure:
+# Implementation of STACK Data structure:
 
 
 class Stack:
