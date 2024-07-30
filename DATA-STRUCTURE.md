@@ -1,9 +1,10 @@
 # Implementation of STACK Data structure:
 
 
-class Stack:
+   class Stack:
    
-     def __init__(self, max_size=5):
+    
+    def __init__(self, max_size=5):
         self.max_size = max_size
         self.stack = []
         self.top = -1
@@ -79,3 +80,68 @@ class Stack:
 
 # Implementation of QUEUE Data structure
 
+   class Queue:
+
+
+     def __init__(self, size=30):
+        self.size = size
+        self.items = []
+        self.front = 0
+        self.rear = -1
+
+    def is_empty(self):
+        return self.front > self.rear
+
+    def is_full(self):
+        return self.rear - self.front + 1 == self.size
+
+    def insert(self, x):
+        if self.is_full():
+            print("Queue is full")
+        else:
+            self.rear += 1
+            self.items.append(x)
+            print(f"Inserted element: {x}")
+
+    def delete(self):
+        if self.is_empty():
+            print("Queue is empty")
+            return None
+        else:
+            x = self.items[self.front]
+            self.front += 1
+            return x
+
+    def display(self):
+        if self.is_empty():
+            print("Queue is empty")
+        else:
+            print("Queue elements:", self.items[self.front:self.rear + 1])
+
+      # Usage
+     
+    def main():
+
+     queue = Queue()
+    while True:
+        print("\n1. Insert")
+        print("2. Delete")
+        print("3. Display")
+        print("4. Exit")
+        ch = int(input("Enter your choice: "))
+        if ch == 1:
+            x = int(input("Enter element: "))
+            queue.insert(x)
+        elif ch == 2:
+            n = queue.delete()
+            if n is not None:
+                print(f"Deleted element: {n}")
+        elif ch == 3:
+            queue.display()
+        elif ch == 4:
+            break
+        else:
+            print("Invalid choice")
+
+      if __name__ == "__main__":
+        main()
